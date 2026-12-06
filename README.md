@@ -38,11 +38,12 @@ failed silently — at one point 391 of 393 website pages were reading a status 
 - **Honest measurement.** Every publish gets a verdict: leads per 1,000 card impressions before vs after, scaled by the
   site-wide change, called better or worse only past a 10% change and a Poisson z-test; otherwise "too early" or "no
   change". Site experiments carry a sample-ratio check and sample-size estimates, and refuse personal data.
-- **Governed AI.** ~23 OpenAI features run through one harness: a role-based model registry, a ledger of every call,
+- **Governed AI.** 23 OpenAI features run through one harness: a role-based model registry, a ledger of every call,
   budget gates per call, feature and day, and a prompt-injection guard that treats scraped text as data. A streaming
   chat agent uses 16 permission-filtered tools (two can draft a proposal; none can publish). A page advisor reads
   every data source of one page and proposes changes to 47 bounded settings for a person to approve.
-- **Multi-tenant SaaS.** Tenant-scoped data, website adapters configured rather than coded, 5 roles and 101
+- **Multi-tenant SaaS, used by 2 rental companies.** Each company sets its own factor weights per page, pricing
+  bands and strategies; tenant-scoped data, website adapters configured rather than coded, 5 roles and 101
   permission keys, a hashed-key public API (an external partner made 1,117 calls with 0 errors), and Arabic/RTL
   throughout.
 
@@ -89,6 +90,7 @@ More detail: [docs/design-decisions.md](docs/design-decisions.md).
 | Whole-site re-rank | 155 category, brand and model pages published and read back; **154 of 156** pages matched the intended order 100% | 24 Nov 2026 |
 | Governed price reset | **391 prices on 189 cars** in two approved batches; cars off target **51 → 9** of 379; changed cars read back from the website and the rates sheet | 13 Oct 2026 |
 | Market accuracy | **31 of 33** per-page sources 100% correct against the live pages in a source-by-source audit | Sep 2026 |
+| Competitor audit | link-by-link audit of 46 competitor sites: wrong price periods fixed, **99.2%** of 5,859 links correct (43 of 46 sites at 100%) | 24–27 Oct 2026 |
 | Public API | an external partner made **1,117 calls, 0 errors** | by Sep 2026 |
 | An honest negative | a production study found **34%** of the automatic engine's own price changes were reversed within 14 days — which is why pricing moved to human-approved stages | 17 Oct – 14 Nov 2026 |
 
